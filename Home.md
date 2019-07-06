@@ -1,7 +1,7 @@
 # Welcome to the _AMXpanel_ wiki!
 
 ## What is it for?
-This software is able to emulate any G4 panel of AMX. _AMXPanel_ is able to take the original configuration files of a real panel, and simulate this panel. It connects to an AMX controller and authenticate itself as the panel defined in the configuration files. The big difference to an original panel is, that you don't need any special hardware or software. All you need is a device with a browser installed. Therefore it doesn't matter what OS you use or which hardware. It works on every device with a modern browser.
+This software is able to emulate any G4 panel of AMX. _AMXPanel_ is able to take the original configuration files of a real panel, and emulate this panel. It connects to an AMX controller and authenticate itself as the panel defined in the configuration files. The big difference to an original panel is, that you don't need any special hardware or software. All you need is a device with a browser installed. Therefore it doesn't matter what OS you use or which hardware. It works on every device with a modern browser.
 
 ## Prerequisites
 To use the software, you need a server running Linux or Mac OSX. On this server you need a WEB server running, and the C++ part of the software in this repository. You can use any WEB server you like, as long as it can deliver static HTML pages. If you want to use dynamic images or need access to a camera, you need a WEB server who can run a small PHP script.
