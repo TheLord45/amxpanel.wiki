@@ -1,5 +1,3 @@
-# Internals
-
 This chapter describes how the software works.
 
 ## First start
