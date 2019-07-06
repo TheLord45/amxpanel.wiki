@@ -7,6 +7,22 @@ This software is able to emulate any G4 panel of AMX. _AMXPanel_ is able to take
 To use the software, you need a server running Linux or Mac OSX. On this server you need a WEB server running, and the C++ part of the software in this repository. You can use any WEB server you like, as long as it can deliver static HTML pages. If you want to use dynamic images or need access to a camera, you need a WEB server who can run a small PHP script.
 
 ## Compile the software
+Make sure you've installed the following libraries:
+
+* Boost 1.62 (or newer)
+* On Mac OSx only: boost_system-mt
+* libxml++-2.6
+* freetype
+* iconv
+* pthread
+* ssl
+* crypto
+* gd
+* png
+* z
+* jpeg
+* cidr
+
 After you've downloaded the software, enter the directory where you've saved it. Create a directory called `build`. Enter this directory and type the following commands:
 
     cmake ..
