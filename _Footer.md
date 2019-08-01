@@ -1,1 +1,3 @@
-© 2019 by Andreas Theofilu (**Theo**Sys) ![TheoSys](https://www.theosys.at/image/logo.png)
+![TheoSys](https://www.theosys.at/image/logo.png)
+
+© 2019 by Andreas Theofilu
