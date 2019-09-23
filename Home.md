@@ -4,14 +4,15 @@
 This software is able to emulate any G4 panel of AMX. _AMXPanel_ is able to take the original configuration files of a real panel, and emulate this panel. It connects to an AMX controller and authenticate itself as the panel defined in the configuration files. The big difference to an original panel is, that you don't need any special hardware or software. All you need is a device with a browser installed. Therefore it doesn't matter what OS you use or which hardware. It works on every device with a modern browser.
 
 ## Prerequisites
-To use the software, you need a server running Linux or Mac OSX. On this server you need a WEB server running, and the C++ part of the software in this repository. You can use any WEB server you like, as long as it can deliver static HTML pages. If you want to use dynamic images or need access to a camera, you need a WEB server who can run a small PHP script.
+To use the software, you need a server running Linux (a _Raspberry PI_ will do it). On this server you need a WEB server running, and the C++ part of the software in this repository. You can use any WEB server you like, as long as it can deliver static HTML pages. If you want to use dynamic images or need access to a camera, you need a WEB server who can run a small PHP script.
 
 ## Compile the software
+To successfully compile the software you need a C++17 compatible C++ compiler GCC9 is able to compile the code. If you use GCC8, you've to add `experimental` to the include of `#include <filesystem>` in the files `expand.cpp` and `directory.cpp`. With older compilers you may out of luck.
+
 Make sure you've installed the following libraries:
 
 * Boost 1.62 (or newer)
-* On Mac OSx only: boost_system-mt
-* libxml++-2.6
+* libxml++-3.0
 * freetype
 * iconv
 * pthread
@@ -22,6 +23,7 @@ Make sure you've installed the following libraries:
 * z
 * jpeg
 * cidr
+* zlib
 
 After you've downloaded the software, enter the directory where you've saved it. Create a directory called `build`. Enter this directory and type the following commands:
 
@@ -35,12 +37,6 @@ In order to use the daemon called `amxpanel`, you need a configuration file. You
 * `/etc/amxpanel.conf`
 * `/usr/etc/amxpanel.conf`
 * `/etc/amxpanel/amxpanel.conf`
-
-On a Mac you can use the following additional places:
-
-* `/opt/local/etc/amxpanel.conf`
-* `/opt/local/etc/amxpanel/amxpanel.conf`
-* `/opt/local/usr/etc/amxpanel.conf`
 
 Additionally you can place a file called `.amxpanel.conf` in the home directory of the user the daemon is running under. This may be useful in case you want to start it as a normal user.
 
@@ -72,7 +68,7 @@ The following shows an example for a configuration file:
 
 **Rules for the configuration file**
 
-Blank lines are ignored. All label names are not case sensitive.
+Blank lines are ignored, as well as lines starting with a **#** sign. All label names are **not** case sensitive. A valid line must have exactly 1 **=** sign. Spaces in front and after this sign are truncated as well as blanks after the last letter in a line.
 
 **Listen**
 
@@ -154,3 +150,26 @@ Once you've successfully compiled and installed everything, you can start the da
 `amxpanel`
 
 The program immediately disconnects from the console and you should have the normal prompt. You may see some messages in the logfiles of your machine. Now start a browser and type the URL of the machine the URL line. If everything was ok, you should see a page and you should be able to type on the button the same as you would on a real panel.
+
+## Configuring the directory of the WEB server
+
+Because you'll need a WEB server too, you've to define a directory where are all the files for the browser. In this directory create the following subdirectories as shown below:
+
+    mkdir images
+    mkdir sounds
+    mkdir fonts
+    mkdir scripts
+    mkdir __system
+    mkdir __system/graphics
+
+Copy now the files of the surface you've created with **TPDesign4** into this directory.
+
+### Extract the files from a **.TP4** file.
+
+Download or clone the command line utility [FSFReader](https://github.com/TheLord45/fsfreader). Of course you can clone it too with the following command:
+
+    git clone https://github.com/TheLord45/fsfreader.git
+
+Read the [README](https://github.com/TheLord45/fsfreader/blob/master/README.md) file to find out how to compile and use the software.
+
+**FSFReader** extracts all the files in a `.TP4` file into a directory. Move all files with the extensions `.xma` and `.xml` into the main directory. Move all graphic files with the extensions `.png` and `.jpg` into the subdirectory `images`. The sound files with the extensions `.mp3` and `.wav` into the subdirectory `sounds` and the fonts with the extension `.ttf` into the directory `fonts`. At this point you're ready to start using the software.
