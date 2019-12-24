@@ -74,6 +74,18 @@ Blank lines are ignored, as well as lines starting with a **#** sign. All label 
 
 This is the IP address the daemon should listen on, for connections of a WEB browser.
 
+**SidePort**
+
+This is the port number the daemon is listening on.
+
+**User**
+
+This defines the user name the daemon is running under. By default the user `nobody` is used. It is recommended to set this the same user the WEB server is using. For example on Debian with *apache* this would be the user `www-data`.
+
+**Group**
+
+This defines the group name the daemon is running under. By default the group `nobody` is used. It is recommended to set this the same group the WEB server is using. For example on Debian with *apache* this would be the group `www-data`.
+
 **HTTP_Root**
 
 The path to the directory where all the HTML files are. The content of this directory is mostly created by the daemon at the moment it starts the first time. This is also the directory the WEB server needs access to.
@@ -122,10 +134,6 @@ If your WEB server uses encryption (SSH), the websocket connection must use it a
 **AllowedNets**
 
 This is a list of comma separated IP addresses or IP ranges, who are allowed to connect to the daemon. This is only for the websocket connection and **not** for the access to the browser. Because the application doesn't run without a websocket connection, it should be enough to restrict the websocket connection.
-
-**SidePort**
-
-This is the port number the daemon is listening on.
 
 **SSHServer**
 
